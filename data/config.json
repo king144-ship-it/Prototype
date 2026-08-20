@@ -1,0 +1,9 @@
+{
+    "Window":{
+        "width": 1000,
+        "height": 700,
+        "title": "WordMove"
+    },
+    "title_size": 64,
+    "fps": 60
+}

@@ -1,0 +1,106 @@
+{
+    "levels": [
+        {
+            "name": "First Steps",
+            "width": 10,
+            "height": 8,
+            "playerStart": {
+                "x" : 1, 
+                "y" : 1
+            },
+            "goal": {
+                "x" : 8,
+                "y" : 6
+            },
+
+            "rules":[
+                {
+                    "from": "A",
+                    "to": "F",
+                    "direction": "DOWN"
+                },
+                {
+                    "from": "G",
+                    "to": "L",
+                    "direction": "RIGHT"
+                },
+                {
+                    "from": "M",
+                    "to": "R",
+                    "direction": "UP"
+                },
+                {
+                    "from": "S",
+                    "to": "Z",
+                    "direction": "LEFT"
+                }
+            ],
+
+            "locks":[
+                {
+                    "id": "lock_01",
+                    "position": {
+                        "x" : 4,
+                        "y" : 2
+                    },
+                    "required_min_length": 4,
+                    "required_max_length": 8,
+                    "min_first_letter": "A",
+                    "max_first_letter": "F"
+                }
+            ],
+
+            "map": [
+                "##########",
+                "#P.......#",
+                "####.#####",
+                "#........#",
+                "#...###..#",
+                "#........#",
+                "#.......G#",
+                "##########"
+            ]
+        },
+        {
+            "name": "Level 2",
+
+            "width": 8,
+            "height": 8,
+
+            "playerStart": { "x": 1, "y": 1 },
+            "goal": { "x": 6, "y": 6 },
+
+            "rules": [
+                { "from": "A", "to": "F", "direction": "DOWN" },
+                { "from": "G", "to": "L", "direction": "UP" },
+                { "from": "M", "to": "R", "direction": "LEFT" },
+                { "from": "S", "to": "Z", "direction": "RIGHT" }
+            ],
+
+            "locks": [
+                {
+                    "id" : "lock_02",
+                    "position": {
+                        "x" : 4,
+                        "y" : 4
+                    },
+                    "required_min_length": 3,
+                    "required_max_length": 5,
+                    "min_first_letter": "G",
+                    "max_first_letter": "L"
+                }
+            ],
+
+            "map": [
+                "########",
+                "#......#",
+                "#......#",
+                "#..#...#",
+                "#......#",
+                "#......#",
+                "#......#",
+                "########"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,46 @@
+cmake_minimum_required(VERSION 3.16)
+project(WordMove LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# SFML 3.x — Graphics pulls in Window and System transitively, but we ask
+# for all three explicitly to keep the dependency obvious.
+find_package(SFML 3 COMPONENTS Graphics Window System REQUIRED)
+
+# nlohmann/json — header-only JSON library, installed via MSYS2 pacman
+# package mingw-w64-ucrt-x86_64-nlohmann-json (or vcpkg equivalent).
+find_package(nlohmann_json CONFIG REQUIRED)
+
+add_executable(Word_Move
+    src/main.cpp
+    src/Game.cpp
+    src/Player.cpp
+    src/Board.cpp
+    src/WordProcessor.cpp
+    src/Level.cpp
+    src/DataLoader.cpp
+    src/LockManager.cpp
+)
+
+target_include_directories(Word_Move PRIVATE include)
+
+target_link_libraries(Word_Move PRIVATE
+    SFML::Graphics
+    SFML::Window
+    SFML::System
+    nlohmann_json::nlohmann_json
+)
+
+# Copy the data/ and assets/ folders next to the built executable so the
+# game can find its JSON files and font at runtime without extra setup.
+add_custom_command(TARGET Word_Move POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/data
+        $<TARGET_FILE_DIR:Word_Move>/data
+
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:Word_Move>/assets
+)
